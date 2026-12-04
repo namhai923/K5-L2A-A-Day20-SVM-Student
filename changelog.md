@@ -13,3 +13,9 @@
 
 - Xuất guideline v0 và v1 thành `output/pdf/guideline_v0.pdf` và `output/pdf/guideline_v1.pdf`.
 - Giữ các file Markdown làm bản nguồn có thể chỉnh sửa.
+
+## Làm rõ import prelabel - 2026-12-04
+
+- Bổ sung luồng import track vào task video bằng **CVAT for video 1.1**.
+- Phân biệt import prelabel với export nhãn cuối bằng COCO 1.1.
+- Ghi rõ CVAT thay thế nhãn đang có khi upload để annotator kiểm tra hoặc sao lưu trước.
