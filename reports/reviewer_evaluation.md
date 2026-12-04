@@ -10,7 +10,7 @@ Trạng thái ở phiếu này áp dụng cho phần việc của từng annotat
 
 1. **Kiểm tra đầu vào:** xác nhận đúng clip, đủ 20 frame, đúng thứ tự, file mở được và có nguồn/giấy phép hoặc đồng ý sử dụng.
 2. **Kiểm overlap Round 1:** so các bản độc lập trên cùng 2 clip và cùng frame. Ghép đối tượng theo class, vị trí và diễn tiến; không dùng `track ID` làm khóa ghép duy nhất.
-3. **Đo đồng thuận v0:** dùng cùng phương pháp trên hai clip overlap. HTML cho phép chạy trên toàn bộ clip hoặc tính tay trên 10 frame cách đều (5 frame mỗi clip). Ghi F1 theo lớp, độ lệch đường vạch, Cohen's kappa, ID switch và flicker; chọn 3 điểm đồng thuận thấp nhất để xử lý.
+3. **Đo đồng thuận v0:** dùng cùng phương pháp trên hai clip overlap. Đo trên toàn bộ clip hoặc tính tay trên 10 frame cách đều (5 frame mỗi clip). Ghi F1 theo lớp, độ lệch đường vạch, Cohen's kappa, ID switch và flicker; chọn 3 điểm đồng thuận thấp nhất để xử lý.
 4. **Phân loại bất đồng:** ghi từng ca vào edge-case log theo A–D. Mỗi ca cần clip, frame, mô tả và cách gán của từng annotator.
 5. **Gửi đề xuất guideline:** lập ít nhất 3 form có bằng chứng, quy tắc hiện tại, vấn đề, câu quy tắc đề xuất và ảnh hưởng đến nhãn. Coach duyệt `Approve`, `Reject` hoặc `Need info`.
 6. **Cập nhật và Round 2:** guideline owner cập nhật v1/changelog sau khi đề xuất được duyệt. Theo phân vai Round 2, sửa các track bị ảnh hưởng; reviewer so lại cùng overlap clips bằng cùng chỉ số, chốt `team-gold` và báo cáo v0 → v1.
@@ -18,7 +18,7 @@ Trạng thái ở phiếu này áp dụng cho phần việc của từng annotat
 
 > Mốc 60 là yêu cầu mẫu cấp nhóm, không phải 60 nhãn cho từng annotator. Nếu mẫu nhóm chưa đủ 60, lấy thêm mẫu trước khi ra quyết định cuối.
 
-Thư mục overlap hiện có 5 ZIP cho mỗi clip c06/c08: `2A202603037`, `2A202603076`, `2A202603132`, `2A202603154`, `2A202603205`. Metadata xác nhận `2A202603154` là Hà Tiến Trịnh và `2A202603076` là Nguyễn Minh Nam Hải; `2A202603205` là Kiều Quang Trường, guideline owner. Ghi round/role cho từng export trước khi tính IAA; HTML tách Round 1 khỏi Round 2 đổi vai.
+Thư mục overlap hiện có 5 ZIP cho mỗi clip c06/c08: `2A202603037`, `2A202603076`, `2A202603132`, `2A202603154`, `2A202603205`. Metadata xác nhận `2A202603154` là Hà Tiến Trịnh và `2A202603076` là Nguyễn Minh Nam Hải; `2A202603205` là Kiều Quang Trường, guideline owner. Ghi round/role cho từng export và tính IAA riêng cho Round 1, Round 2.
 
 ## 3. Chỉ số và mã QC cần ghi
 
@@ -26,7 +26,7 @@ Thư mục overlap hiện có 5 ZIP cho mỗi clip c06/c08: `2A202603037`, `2A20
 |---|---|
 | F1 theo lớp | Ghép nhãn khi IoU ≥ 0,5 rồi tính precision/recall/F1. Dùng để tìm lớp hoặc clip có bất đồng; gần 1 là giống nhau. |
 | Cohen's kappa | Đo đồng thuận thuộc tính sau khi trừ phần giống do ngẫu nhiên. ≥ 0,8 là tốt; < 0,6 là tín hiệu cần xem lại quy tắc. |
-| Độ lệch đường vạch | Khoảng cách trung bình giữa hai annotator; ngưỡng tham chiếu trong HTML là ≤ 5 px. |
+| Độ lệch đường vạch | Khoảng cách trung bình giữa hai annotator; ngưỡng tham chiếu của bài lab là ≤ 5 px. |
 | ID switch | Ghi số lần một vật bị đổi ID giữa các frame hoặc hai annotator gán ID khác nhau cho cùng vật. |
 | Flicker | Ghi lần thuộc tính đổi qua hai frame liền nhau dù cảnh thực tế không đổi. |
 | QCV-21 / QCV-22 / QCV-24 | Lỗi chính: tính liên tục và tách biệt ID; thuộc tính không flicker; vòng đời track và đánh dấu occluded. |
@@ -35,7 +35,7 @@ Thư mục overlap hiện có 5 ZIP cho mỗi clip c06/c08: `2A202603037`, `2A20
 | QCD-26 | Lỗi chính về quyền riêng tư: ảnh chia sẻ ra ngoài thư mục nhóm phải làm mờ biển số/mặt người và che GPS. |
 | QCD-27 | Lỗi nhẹ về quy cách: đủ 20 frame, rộng 1280 px, đúng tên/thứ tự và không trùng frame. |
 
-HTML dùng F1 so với `team-gold` cho phần điểm chất lượng nhãn: F1 ≤ 0,50 nhận 0 điểm; F1 ≥ 0,85 nhận đủ điểm; ở giữa tính theo tỷ lệ. Đây là tiêu chí điểm, không thay thế quy tắc QC2 để ra Hold/Rework/Release.
+Tiêu chí điểm chất lượng nhãn dùng F1 so với `team-gold`: F1 ≤ 0,50 nhận 0 điểm; F1 ≥ 0,85 nhận đủ điểm; ở giữa tính theo tỷ lệ. Đây là tiêu chí điểm, không thay thế quy tắc QC2 để ra Hold/Rework/Release.
 
 ## 4. Trạng thái đánh giá annotator
 
@@ -62,12 +62,12 @@ HTML dùng F1 so với `team-gold` cho phần điểm chất lượng nhãn: F1 
 
 ## 5. Phân loại bất đồng và hành động
 
-| Loại | Nghĩa theo HTML | Hành động reviewer |
+| Loại | Định nghĩa | Hành động reviewer |
 |---|---|---|
 | A | Một annotator gán sai | Xác định nhãn đúng theo guideline, yêu cầu sửa annotation; không đề xuất đổi guideline chỉ vì lỗi cá nhân. |
 | B | Quy tắc chưa rõ, có ít nhất hai cách hiểu | Ghi cả hai cách hiểu và bằng chứng; đề xuất câu quy tắc cụ thể qua form. Sau khi coach duyệt, guideline owner cập nhật v1 và reviewer kiểm lại nhãn bị ảnh hưởng. |
 | C | Hình quá mờ/khó, có thể hợp lý nếu không gán | Ghi frame và bằng chứng; đề xuất quy tắc xử lý khả năng quan sát/không gán để coach duyệt. |
-| D | Lỗi dữ liệu: chữ in trên hình, chói nắng, kính bẩn, frame trùng do video gốc giật | Ghi vào `sources.csv`/edge-case log và vùng không gán; theo HTML không thay clip sau 10:05. |
+| D | Lỗi dữ liệu: chữ in trên hình, chói nắng, kính bẩn, frame trùng do video gốc giật | Ghi vào `sources.csv`/edge-case log và vùng không gán; không thay clip sau 10:05. |
 
 Chỉ B/C là cơ sở đề xuất sửa guideline. Reviewer giúp guideline owner bằng cách tổng hợp bằng chứng và dự thảo câu chữ; reviewer không tự công bố quy tắc mới. Coach duyệt form; guideline owner cập nhật bản chính và changelog sau khi được duyệt.
 

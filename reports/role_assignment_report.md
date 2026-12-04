@@ -5,9 +5,9 @@
 
 ## Căn cứ phân vai
 
-`Lab_Day_20.html` mô tả nhóm 5 người gồm 3 annotator, 1 reviewer và 1 guideline owner. Ở Round 1, các annotator gán độc lập trên cùng 2 clip overlap khó, không trao đổi với nhau cho đến Task 5. Reviewer kiểm chéo, chốt `team-gold` và làm QC; guideline owner giữ guideline và changelog. Task 6 yêu cầu đổi vai cho Round 2.
+Quy trình Day 20 bố trí nhóm 5 người gồm 3 annotator, 1 reviewer và 1 guideline owner. Ở Round 1, các annotator gán độc lập trên cùng 2 clip overlap khó, không trao đổi với nhau cho đến Task 5. Reviewer kiểm chéo, chốt `team-gold` và làm QC; guideline owner giữ guideline và changelog. Sang Round 2, các thành viên đổi vai.
 
-Tên và mã học viên bên dưới lấy theo phân công của guideline owner, không lấy từ HTML.
+Roster dưới đây kết hợp vai trò theo quy trình Day 20 với tên, mã học viên và phân công do guideline owner xác nhận.
 
 ## Phân công Round 1
 
@@ -23,10 +23,10 @@ Tên clip được chuẩn hoá thành hai chữ số (`c01`–`c10`) để kh�
 
 ## Overlap và bàn giao
 
-- HTML yêu cầu chọn 2 clip khó nhất: ít nhất một giao lộ có đèn và một đoạn vạch mờ hoặc bị xe máy che nhiều. Mỗi annotator cần có một bản độc lập cho từng clip overlap.
+- Hai clip overlap được chọn là các ca khó: ít nhất một giao lộ có đèn và một đoạn vạch mờ hoặc bị xe máy che nhiều. Mỗi annotator cần có một bản độc lập cho từng clip overlap.
 - Thư mục `cvat_export/overlap` hiện có hai clip overlap là c06 và c08; mỗi clip có 5 bản ZIP. Mã trong mỗi clip gồm 2A202603037, 2A202603076, 2A202603132, 2A202603154 và 2A202603205.
 - Metadata XML xác nhận 2A202603154 là Hà Tiến Trịnh (`HATIENTRINH`) và các export mang mã 2A202603076 là của Nguyễn Minh Nam Hải (`nguyenhai`); tên file overlap của Hải đã được chuẩn hoá.
-- HTML quy định overlap do annotator gán độc lập ở Round 1, còn reviewer và guideline owner đổi vai ở Round 2. Vì thư mục hiện có 5 bản/clip, reviewer cần ghi rõ round/role của từng bản trước khi tính IAA v0 hoặc v1; không gộp các round thành một phép đo.
+- Round 1 dùng các bản gán độc lập; Round 2 đổi vai. Vì thư mục hiện có 5 bản/clip, reviewer cần ghi rõ round/role của từng bản trước khi tính IAA v0 hoặc v1; không gộp hai round thành một phép đo.
 - Mã 2A202603205 trong cả hai clip overlap thuộc Kiều Quang Trường, guideline owner.
 - c07 xuất hiện trong phân công của cả Bắc và Hà. Ghi nhận đây là lượt gán trùng giữa hai người; xác nhận đó là overlap phụ có chủ đích hay lỗi ghi danh sách. Không tính c07 là overlap chung của cả nhóm nếu các annotator còn lại không có bản.
 - Reviewer so các bản theo cùng frame và đối tượng, không dựa vào số `track ID` của từng người. Lưu file gốc riêng; reviewer tạo một bản `team-gold` sau khi thống nhất.
@@ -40,4 +40,4 @@ Reviewer chuẩn bị bằng chứng, phân loại bất đồng và có thể �
 
 1. Ghi rõ round/role của 5 bản trong mỗi clip overlap c06/c08.
 2. Xác nhận c07 là phân công trùng có chủ đích hay cần sửa danh sách.
-3. Lập phân vai Round 2 riêng theo yêu cầu đổi vai của HTML.
+3. Ghi lại phân vai Round 2, gồm người tạo từng export trong thư mục overlap.
