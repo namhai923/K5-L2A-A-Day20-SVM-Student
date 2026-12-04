@@ -8,3 +8,8 @@
 - Bổ sung checklist và tiêu chí reviewer để thống nhất nhãn giữa các annotator.
 - Giữ các quy ước tạm của v0: crosswalk polygon và ngưỡng nối ID tối đa 5 frame; cần cập nhật nếu Road v2.0 quy định khác.
 - Ghi chú xuất COCO 1.1; nếu CVAT không có tùy chọn này thì lưu đúng phiên bản CVAT cung cấp.
+
+## Xuất PDF - 2026-12-04
+
+- Xuất guideline v0 và v1 thành `output/pdf/guideline_v0.pdf` và `output/pdf/guideline_v1.pdf`.
+- Giữ các file Markdown làm bản nguồn có thể chỉnh sửa.
