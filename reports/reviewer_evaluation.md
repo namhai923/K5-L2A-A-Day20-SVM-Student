@@ -77,9 +77,9 @@ Chỉ B/C là cơ sở đề xuất sửa guideline. Reviewer giúp guideline ow
 
 | Annotator | Mã học viên | Clip đã review | n mẫu | Lỗi nặng | Lỗi chính / % | F1 vs team-gold | Kappa | Lệch vạch (px) | ID switch / flicker | Ca chờ coach | Hold/Rework/Release | Lý do và việc tiếp theo |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
-| Trần Xuân Bắc | 2A202603132 | c04, c05, c07; overlap c06, c08 |  |  |  |  |  |  |  |  |  |  |
-| Nguyễn Minh Nam Hải | 2A202603076 | c01, c02, c03; overlap c06, c08 |  |  |  |  |  |  |  |  |  |  |
-| Hà Tiến Trịnh | 2A202603154 | c07, c09; overlap c06, c08 |  |  |  |  |  |  |  |  |  |  |
+| Trần Xuân Bắc | 2A202603132 | c04, c05, c07; overlap c06, c08 | 5 |  | polygon (driveable) đè lên vật thể khác / 100%, | N/A | N/A | N/A | False | N/A | Rework | chú ý chi tiết polygon để không lặp lại lỗi |
+| Nguyễn Minh Nam Hải | 2A202603076 | c01, c02, c03; overlap c06, c08 | 5 |  | polygon (driveable) đè lên vật thể khác / 100% | N/A | N/A | N/A | False | N/A | Rework | sửa lại do lỗi cẩu thả |
+| Hà Tiến Trịnh | 2A202603154 | c10, c09; overlap c06, c08 | 4 | N/A | N/A | N/A | False | c09: phương tiện của dashcam đi giữa vạch phân cách cho 2 làn cùng chiều | Hold | chưa biết nên đặt driveable như nào cho hợp lý - direct / alternative ở làn cùng chiều nào |
 
 ## 7. Mẫu ghi một bất đồng
 
