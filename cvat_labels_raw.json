@@ -3,13 +3,36 @@
     "name": "lane",
     "color": "#ffd400",
     "type": "polyline",
-    "attributes": []
+    "attributes": [
+      {
+        "name": "marking_type",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "single",
+        "values": ["single", "double"]
+      },
+      {
+        "name": "color",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "unknown",
+        "values": ["yellow", "white", "unknown"]
+      }
+    ]
   },
   {
     "name": "drivable",
     "color": "#3d8bff",
     "type": "polygon",
-    "attributes": []
+    "attributes": [
+      {
+        "name": "route_role",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "direct",
+        "values": ["direct", "alternative"]
+      }
+    ]
   },
   {
     "name": "crosswalk",
@@ -26,8 +49,15 @@
         "name": "color",
         "mutable": true,
         "input_type": "select",
-        "default_value": "red",
-        "values": ["red", "yellow", "green", "off", "unknown"]
+        "default_value": "unknown",
+        "values": ["red", "yellow", "green", "unknown"]
+      },
+      {
+        "name": "view",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "unknown",
+        "values": ["front", "side", "unknown"]
       }
     ]
   },
@@ -40,8 +70,15 @@
         "name": "group",
         "mutable": false,
         "input_type": "select",
-        "default_value": "prohibitory",
+        "default_value": "unknown",
         "values": ["prohibitory", "warning", "mandatory", "indication", "auxiliary", "unknown"]
+      },
+      {
+        "name": "view",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "unknown",
+        "values": ["front", "side", "unknown"]
       }
     ]
   }
