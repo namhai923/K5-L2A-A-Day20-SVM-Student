@@ -1,21 +1,99 @@
-# Guideline v0 — Road/SVM
+# ANNOTATION GUIDELINE
+## Bounding Box, Polygon & Polyline
 
-Phạm vi: 10 clip, 20 frame/clip, 5 fps, rộng 1280 px. Không gán xe/người.
+Student Annotation Guideline · CVAT
 
-| Class | Hình học và thuộc tính | Quy tắc và ca khó |
+| Hạng mục | Thông tin |
+|---|---|
+| Dữ liệu | 10 clip c01–c10; 20 frame/clip; 5 fps; rộng 1280 px |
+| Công cụ | CVAT |
+| Phạm vi | lane, drivable, crosswalk, traffic_light, traffic_sign |
+| Nguyên tắc | Theo taxonomy; ca chưa rõ phải ghi lại để reviewer chốt |
+
+## 1. Phạm vi và dữ liệu
+
+Gán nhãn các phần tử đường trong `data/frames/`. c01 và c02 là clip overlap, mỗi annotator làm một bản riêng. Không gán xe, người đi bộ, road_curb, stop_line, road_arrow hoặc road_text trong batch này.
+
+## 2. Taxonomy và shape bắt buộc
+
+| Class | Shape | Thuộc tính trong CVAT |
 |---|---|---|
-| **lane** | Polyline; marking_type: single/double; color: yellow/white/unknown. | Single: 1 polyline. Double: 2 polylines song song, mỗi nét sơn một polyline. Nét đứt: mỗi đoạn sơn là một track riêng. Chỉ vẽ phần sơn nhìn thấy; không nối qua khoảng trống, không kéo ra ngoài mép ảnh. Bị che: dừng ở mép vùng che, bật occluded; nối lại ID nếu xuất hiện lại trong ≤5 frame và nhận diện chắc. Màu unknown nếu sơn mờ/không phân biệt được. c02 mờ, c07 bị xe che, c09–c10 thiếu sáng/nhòe. |
-| **drivable** | Polygon; route_role: direct/alternative. | Direct là phần đường tiếp tục theo hướng xe đang đi; alternative là nhánh rẽ/đường nối khác tại giao lộ. Nếu không xác định được nhánh, ghi edge case. Vẽ mặt đường nhìn thấy; loại vỉa hè, dải phân cách, quầy hàng. c02 đường hẹp, c06 lối chợ, c04 đường đèo. |
-| **crosswalk** | Polygon tạm; vẽ từng vạch sơn, không tô asphalt giữa các vạch. | c05, c09 ban đêm dễ lóa/nhòe; chỉ gán phần nhận diện được. Hình học cần đối chiếu Road v2.0. |
-| **traffic_light** | Box mỗi đầu đèn độc lập; view: front/side/unknown; color: red/yellow/green/unknown. | Front: mặt đèn nhìn rõ; side: nhìn nghiêng nhưng nhận diện được; unknown: không xác định chắc. Màu là tín hiệu đang sáng; dùng unknown nếu không thấy rõ màu do đèn tắt, bị che, lóa hoặc nhòe. Số đếm ngược không phải màu; giữ ID khi màu đổi. c05 có nhiều đầu đèn/trạng thái; c01 chói; c08 bị che. |
-| **traffic_sign** | Box mỗi mặt biển; view: front/side/unknown; group theo Road v2.0. | Front/side/unknown theo hướng nhìn và độ nhận diện của mặt biển. Chỉ gán biển giao thông, không gán biển cửa hàng/quảng cáo. Biển xa hoặc bị che thì không đoán group; ghi edge case. c07–c08 gần đèn, c10 biển xa. |
+| lane | Polyline | marking_type: single/double; color: yellow/white/unknown |
+| drivable | Polygon | route_role: direct/alternative |
+| crosswalk | Polygon | Không có thuộc tính |
+| traffic_light | Bounding box | view: front/side/unknown; color: red/yellow/green/unknown |
+| traffic_sign | Bounding box | view: front/side/unknown; group: prohibitory/warning/mandatory/indication/auxiliary/unknown |
 
-**Quy tắc track:** Giữ ID cho cùng vật. Vật bị che: vẽ phần thấy được, bật occluded; giữ ID tối đa 5 frame nếu chắc chắn cùng vật, nếu không thì kết thúc track và ghi edge case. Dùng keyframe/nội suy, rà đủ 20 frame.
+Không tự tạo class hoặc giá trị thuộc tính mới. `unknown` dùng khi có đủ bằng chứng về đối tượng nhưng không xác định được thuộc tính.
 
-**Giá trị thuộc tính:** Các giá trị lane và view/color theo bảng trên; group của traffic_sign cần lấy từ Road v2.0, tài liệu này chưa có trong repo. Ngưỡng 5 frame và hình học crosswalk là quy ước tạm.
+## 3. Định nghĩa class và thuộc tính
 
-## Xuất nhãn
+| Thuộc tính | Quy tắc |
+|---|---|
+| lane.marking_type | single là một nét sơn; double là hai nét sơn song song. Double được vẽ thành hai polyline, mỗi nét một polyline. |
+| lane.color | Chọn yellow hoặc white theo màu vạch. Chọn unknown nếu vạch quá mờ, lóa hoặc không thuộc hai màu này. |
+| drivable.route_role = direct | Mặt đường xe đang đi hoặc có thể tiếp tục đi mà không đổi làn hay hướng. |
+| drivable.route_role = alternative | Phần đường cùng chiều có thể chọn đi vào nhưng cần chuyển làn hoặc chọn nhánh. Không gán đường ngược chiều là alternative. |
+| traffic_light.view / traffic_sign.view | front: mặt đèn/biển nhìn rõ; side: nhìn nghiêng nhưng vẫn nhận diện được; unknown: không xác định chắc. |
+| traffic_light.color | Gán màu tín hiệu đang sáng. Dùng unknown nếu đèn tắt, bị che, lóa hoặc nhòe đến mức không phân biệt được. Số đếm ngược không phải màu. |
+| traffic_sign.group | Chọn nhóm biển theo taxonomy ở trên. Không đọc hoặc đoán nhóm khi biển quá xa, mờ hay bị che. |
 
-Sau khi gán và review, vào task → Actions → Export task dataset → chọn COCO 1.1, tải ZIP. Xuất riêng từng clip; c01/c02 giữ riêng theo annotator.
+## 4. Quy tắc Bounding Box
 
-Lưu ý: tài liệu CVAT hiện liệt kê COCO 1.0; nếu menu không có 1.1, ghi lại đúng phiên bản được CVAT cung cấp.
+- Vẽ box sát mặt từng đầu đèn hoặc từng biển; không đưa cột, giá đỡ hay nền không cần thiết vào box.
+- Mỗi đầu đèn độc lập một box. Nếu nhiều bóng thuộc cùng một đầu đèn, dùng chung box và gán màu của tín hiệu đang sáng. Giữ ID khi màu đổi.
+- Chỉ gán biển giao thông chính thức; bỏ biển cửa hàng, logo và quảng cáo. Biển phụ chỉ gán theo taxonomy nếu nhận diện được.
+- Box có thể chồng lấn khi các đối tượng nằm gần nhau. Khi bị vật thể che, đánh dấu occluded và chỉ vẽ phần có bằng chứng. Khi bị cắt ở mép ảnh, dừng box tại biên frame; không vẽ phần nằm ngoài ảnh.
+
+## 5. Quy tắc Polygon và Polyline
+
+### 5.1 Polygon — Drivable
+
+Vẽ vùng mặt đường nhìn thấy mà xe có thể sử dụng. Loại vỉa hè, dải phân cách, quầy hàng và vật dụng ven đường. Ở hẻm/chợ, bám ranh giới lối xe chạy; không suy diễn phần bị che.
+
+### 5.2 Polygon — Crosswalk
+
+Vẽ phần vạch qua đường nhìn thấy; không tô khoảng asphalt giữa các vạch. Hình học này là quy ước v0 và cần đối chiếu Road v2.0 nếu tài liệu quy định khác.
+
+### 5.3 Polyline — Lane marking
+
+- Vẽ theo tim nét sơn. Single dùng một polyline; double dùng hai polyline song song, mỗi nét sơn một polyline.
+- Với vạch đứt, vẽ từng đoạn sơn riêng; không nối qua khoảng trống không có sơn. Không gán bó vỉa vật lý thành lane.
+- Kết thúc nét nơi vạch không còn bằng chứng thị giác hoặc chạm mép ảnh; không kéo dài ra ngoài frame.
+- Nếu xe che vạch, dừng ở mép vùng che và đánh dấu occluded. Nối lại ID khi vạch xuất hiện trong tối đa 5 frame và nhận diện chắc chắn; nếu không, kết thúc track và ghi ca khó.
+
+## 6. Ca khó trong dữ liệu
+
+| Clip | Tình huống | Cách xử lý v0 |
+|---|---|---|
+| c02, c07 | Vạch mờ hoặc bị xe máy/ô tô che | Chỉ vẽ đoạn thấy rõ; không nối qua khoảng trống sơn hoặc vùng khuất. |
+| c04 | Đường đèo, ranh mặt đường sát lề | Polygon dừng tại ranh mặt đường nhìn thấy; không gán bó vỉa thành lane. |
+| c05, c08 | Nhiều đầu đèn, đếm ngược, ánh sáng đêm | Tách box theo đầu đèn; gán màu tín hiệu, không gán màu theo số đếm. |
+| c06 | Lối đi xuyên chợ | Drivable theo lối xe chạy; loại quầy hàng, vỉa hè và đồ bày bán. |
+| c07, c08, c10 | Biển xa, bị che hoặc cạnh biển hiệu cửa hàng | Chỉ gán biển giao thông; nếu không rõ nhóm thì dùng unknown hoặc ghi issue. |
+| c05, c09 | Vạch qua đường ban đêm, lóa/nhòe | Chỉ vẽ phần vạch còn nhận diện được; không tô vùng suy đoán. |
+
+## 7. Ca chưa rõ và cách gửi review
+
+Ghi mỗi issue gồm: clip, frame, class, mô tả điểm chưa rõ, thuộc tính/ranh giới đang phân vân và cách gán đề xuất. Dùng các loại `UNCERTAIN_BOUNDARY`, `ATTRIBUTE_CHECK` hoặc `LOW_VISIBILITY`. Không tự thống nhất quy tắc mới bằng lời; reviewer chốt rồi cập nhật guideline.
+
+## 8. Checklist trước khi submit
+
+- [ ] Đúng class và shape; không thêm class ngoài scope.
+- [ ] Lane có marking_type/color; đèn có view/color; biển có view/group.
+- [ ] ID ổn định qua frame; không nối qua khoảng vạch vốn không sơn.
+- [ ] Polygon/polyline chỉ theo phần có bằng chứng; ca khó đã ghi issue.
+- [ ] Đã rà đủ 20 frame của mỗi clip.
+
+## 9. Tiêu chí reviewer
+
+| Hạng mục | Reviewer kiểm tra |
+|---|---|
+| Taxonomy | Class, shape và giá trị thuộc tính đúng schema |
+| Geometry | Box sát đối tượng; polygon/polyline theo phần nhìn thấy |
+| Consistency | Cùng tình huống được gán thống nhất qua frame và annotator |
+| Escalation | Ca chưa có quy tắc đã được ghi issue để chốt |
+
+## 10. Xuất nhãn
+
+Sau review, vào task → Actions → Export task dataset → chọn COCO 1.1 và tải ZIP. Xuất riêng từng clip; c01/c02 giữ file riêng theo annotator. Tài liệu CVAT hiện liệt kê COCO 1.0; nếu menu không có 1.1, ghi đúng phiên bản CVAT cung cấp.
