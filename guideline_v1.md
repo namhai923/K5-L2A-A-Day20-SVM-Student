@@ -12,7 +12,7 @@ Student Annotation Guideline · CVAT · Version 1
 
 ## 1. Phạm vi và dữ liệu
 
-Gán nhãn các phần tử đường trong `data/frames/`. c01 và c02 là clip overlap, mỗi annotator làm một bản riêng. Không gán xe, người đi bộ, road_curb, stop_line, road_arrow hoặc road_text trong batch này.
+Gán nhãn các phần tử đường trong `data/frames/`. c06 và c08 là clip overlap; mỗi annotator nộp một bản riêng cho từng clip. Không gán xe, người đi bộ, road_curb, stop_line, road_arrow hoặc road_text trong batch này.
 
 ## 2. Taxonomy và shape bắt buộc
 
@@ -102,4 +102,4 @@ Trong task tương ứng, vào Actions → Upload annotations → chọn **CVAT 
 
 ### 10.2. Export annotations đã review
 
-Sau review, vào task → Actions → Export task dataset → chọn **CVAT for video 1.1** và tải ZIP. Xuất riêng từng clip; c01/c02 giữ file riêng theo annotator.
+Sau review, vào task → Actions → Export task dataset → chọn **CVAT for video 1.1** và tải ZIP. Xuất riêng từng clip; c06/c08 giữ file riêng theo annotator cho đến khi reviewer chốt `team-gold`.

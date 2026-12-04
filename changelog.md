@@ -20,3 +20,9 @@
 - Đặt định dạng export annotations đã review là **CVAT for video 1.1**.
 - Ghi rõ CVAT thay thế nhãn đang có khi upload để annotator kiểm tra hoặc sao lưu trước.
 - Cập nhật `output/pdf/guideline_v1.pdf` để đồng bộ với bản Markdown.
+
+## Cập nhật overlap và mã học viên - 2026-12-04
+
+- Đồng bộ c06/c08 thành cặp clip overlap theo thư mục export hiện có.
+- Chuẩn hoá tên file overlap của Nguyễn Minh Nam Hải từ `2A20260376.zip` thành `2A202603076.zip`.
+- Bổ sung mã 2A202603154 cho Hà Tiến Trịnh theo metadata của overlap export.

@@ -18,6 +18,8 @@ Trạng thái ở phiếu này áp dụng cho phần việc của từng annotat
 
 > Mốc 60 là yêu cầu mẫu cấp nhóm, không phải 60 nhãn cho từng annotator. Nếu mẫu nhóm chưa đủ 60, lấy thêm mẫu trước khi ra quyết định cuối.
 
+Thư mục overlap hiện có 5 ZIP cho mỗi clip c06/c08: `2A202603037`, `2A202603076`, `2A202603132`, `2A202603154`, `2A202603205`. Metadata xác nhận `2A202603154` là Hà Tiến Trịnh và `2A202603076` là Nguyễn Minh Nam Hải; `2A202603205` là Kiều Quang Trường, guideline owner. Ghi round/role cho từng export trước khi tính IAA; HTML tách Round 1 khỏi Round 2 đổi vai.
+
 ## 3. Chỉ số và mã QC cần ghi
 
 | Chỉ số/mã | Cách dùng khi review |
@@ -75,9 +77,9 @@ Chỉ B/C là cơ sở đề xuất sửa guideline. Reviewer giúp guideline ow
 
 | Annotator | Mã học viên | Clip đã review | n mẫu | Lỗi nặng | Lỗi chính / % | F1 vs team-gold | Kappa | Lệch vạch (px) | ID switch / flicker | Ca chờ coach | Hold/Rework/Release | Lý do và việc tiếp theo |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
-| Trần Xuân Bắc | 2A202603132 | c04, c05, c07 + overlap cần xác nhận |  |  |  |  |  |  |  |  |  |  |
-| Nguyễn Minh Nam Hải | 2A202603076 | c01, c02, c03 |  |  |  |  |  |  |  |  |  |  |
-| Hà Tiến Trịnh | Chưa biết | c07, c09 + overlap cần xác nhận |  |  |  |  |  |  |  |  |  |  |
+| Trần Xuân Bắc | 2A202603132 | c04, c05, c07; overlap c06, c08 |  |  |  |  |  |  |  |  |  |  |
+| Nguyễn Minh Nam Hải | 2A202603076 | c01, c02, c03; overlap c06, c08 |  |  |  |  |  |  |  |  |  |  |
+| Hà Tiến Trịnh | 2A202603154 | c07, c09; overlap c06, c08 |  |  |  |  |  |  |  |  |  |  |
 
 ## 7. Mẫu ghi một bất đồng
 

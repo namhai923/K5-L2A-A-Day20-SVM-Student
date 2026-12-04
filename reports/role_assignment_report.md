@@ -13,10 +13,10 @@ Tên và mã học viên bên dưới lấy theo phân công của guideline own
 
 | Vai trò | Thành viên | Mã học viên | Clip được nêu trong phân công | Trách nhiệm chính |
 |---|---|---|---|---|
-| Guideline owner | Bạn | Chưa cung cấp | Không có clip riêng được nêu | Giữ guideline v0/v1 và changelog; tổng hợp form/edge case; quản lý tên file, thư mục và Sheet; cập nhật v1 sau khi đề xuất được coach duyệt. |
+| Guideline owner | Kiều Quang Trường | 2A202603205 | Không có clip riêng được nêu | Giữ guideline v0/v1 và changelog; tổng hợp form/edge case; quản lý tên file, thư mục và Sheet; cập nhật v1 sau khi đề xuất được coach duyệt. |
 | Annotator | Trần Xuân Bắc | 2A202603132 | c04, c05, c07 | Gán độc lập, xuất nhãn từng clip và ghi ca khó có bằng chứng. |
 | Annotator | Nguyễn Minh Nam Hải | 2A202603076 | c01, c02, c03 | Gán độc lập, xuất nhãn từng clip và ghi ca khó có bằng chứng. |
-| Annotator | Hà Tiến Trịnh | Chưa biết | c07, c09 | Gán độc lập, xuất nhãn từng clip và ghi ca khó có bằng chứng. Bổ sung mã học viên trước khi chốt tên file/thư mục. |
+| Annotator | Hà Tiến Trịnh | 2A202603154 | c07, c09 | Gán độc lập, xuất nhãn từng clip và ghi ca khó có bằng chứng. Mã được đối chiếu với metadata `owner.username=HATIENTRINH` trong overlap export. |
 | Reviewer | Nguyễn An Phú | 2A202603037 | Clip kiểm chéo chưa nêu | So sánh overlap, chốt `team-gold`, kiểm tra mẫu QC2 và nguồn dữ liệu; gửi bằng chứng/đề xuất cho guideline owner. |
 
 Tên clip được chuẩn hoá thành hai chữ số (`c01`–`c10`) để khớp tên thư mục hiện có.
@@ -24,8 +24,10 @@ Tên clip được chuẩn hoá thành hai chữ số (`c01`–`c10`) để kh�
 ## Overlap và bàn giao
 
 - HTML yêu cầu chọn 2 clip khó nhất: ít nhất một giao lộ có đèn và một đoạn vạch mờ hoặc bị xe máy che nhiều. Mỗi annotator cần có một bản độc lập cho từng clip overlap.
-- HTML không chỉ định mã clip. `guideline_v1.md` hiện ghi c01 và c02 là overlap; dùng c01/c02 làm cặp tạm thời cho đến khi xác nhận chúng đáp ứng tiêu chí chọn clip trong HTML.
-- Trong danh sách bạn gửi, c01/c02 chỉ xuất hiện dưới Hải. Xác nhận Bắc và Hà cũng có bản riêng cho cả hai clip nếu c01/c02 là cặp overlap dùng chung. Nếu các danh sách là clip riêng, hãy ghi overlap trong một mục phân công chung riêng.
+- Thư mục `cvat_export/overlap` hiện có hai clip overlap là c06 và c08; mỗi clip có 5 bản ZIP. Mã trong mỗi clip gồm 2A202603037, 2A202603076, 2A202603132, 2A202603154 và 2A202603205.
+- Metadata XML xác nhận 2A202603154 là Hà Tiến Trịnh (`HATIENTRINH`) và các export mang mã 2A202603076 là của Nguyễn Minh Nam Hải (`nguyenhai`); tên file overlap của Hải đã được chuẩn hoá.
+- HTML quy định overlap do annotator gán độc lập ở Round 1, còn reviewer và guideline owner đổi vai ở Round 2. Vì thư mục hiện có 5 bản/clip, reviewer cần ghi rõ round/role của từng bản trước khi tính IAA v0 hoặc v1; không gộp các round thành một phép đo.
+- Mã 2A202603205 trong cả hai clip overlap thuộc Kiều Quang Trường, guideline owner.
 - c07 xuất hiện trong phân công của cả Bắc và Hà. Ghi nhận đây là lượt gán trùng giữa hai người; xác nhận đó là overlap phụ có chủ đích hay lỗi ghi danh sách. Không tính c07 là overlap chung của cả nhóm nếu các annotator còn lại không có bản.
 - Reviewer so các bản theo cùng frame và đối tượng, không dựa vào số `track ID` của từng người. Lưu file gốc riêng; reviewer tạo một bản `team-gold` sau khi thống nhất.
 - Không thảo luận về nhãn overlap trước Task 5. Với mọi bất đồng, ghi clip, frame, cách gán của từng annotator và loại A–D.
@@ -36,7 +38,6 @@ Reviewer chuẩn bị bằng chứng, phân loại bất đồng và có thể �
 
 ## Việc cần chốt
 
-1. Xác nhận cặp overlap chính và kiểm tra đủ bản độc lập của từng annotator cho cả hai clip.
+1. Ghi rõ round/role của 5 bản trong mỗi clip overlap c06/c08.
 2. Xác nhận c07 là phân công trùng có chủ đích hay cần sửa danh sách.
-3. Bổ sung mã học viên của Hà Tiến Trịnh.
-4. Lập phân vai Round 2 riêng theo yêu cầu đổi vai của HTML.
+3. Lập phân vai Round 2 riêng theo yêu cầu đổi vai của HTML.
