@@ -79,7 +79,7 @@ Chỉ B/C là cơ sở đề xuất sửa guideline. Reviewer giúp guideline ow
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|---|---|
 | Trần Xuân Bắc | 2A202603132 | c04, c05, c07; overlap c06, c08 | 5 |  | polygon (driveable) đè lên vật thể khác / 100%, | N/A | N/A | N/A | False | N/A | Rework | chú ý chi tiết polygon để không lặp lại lỗi |
 | Nguyễn Minh Nam Hải | 2A202603076 | c01, c02, c03; overlap c06, c08 | 5 |  | polygon (driveable) đè lên vật thể khác / 100% | N/A | N/A | N/A | False | N/A | Rework | sửa lại do lỗi cẩu thả |
-| Hà Tiến Trịnh | 2A202603154 | c10, c09; overlap c06, c08 | 4 | N/A | N/A | N/A | False | c09: phương tiện của dashcam đi giữa vạch phân cách cho 2 làn cùng chiều | Hold | chưa biết nên đặt driveable như nào cho hợp lý - direct / alternative ở làn cùng chiều nào |
+| Hà Tiến Trịnh | 2A202603154 | c10, c09; overlap c06, c08 | 4 | N/A | N/A | N/A | False | c09: lỗi crosswalk cần sửa; còn mở câu hỏi direct/alternative khi dashcam chạy giữa vạch phân cách hai làn cùng chiều | Rework | sửa crosswalk; giữ Hold riêng cho cách gán direct/alternative đến khi reviewer/coach chốt |
 
 ## 7. Mẫu ghi một bất đồng
 
@@ -105,3 +105,32 @@ Chỉ B/C là cơ sở đề xuất sửa guideline. Reviewer giúp guideline ow
 - **Đồng thuận trên 2 overlap clips:** F1 … → … · kappa … → … · ID switch … → …
 - **Quyết định:** Release / Hold / Rework — lý do: …
 - **Rủi ro còn lại / người phụ trách / hạn xử lý:** …
+
+## 9. Kết quả review các clip còn trống trong log lỗi
+
+**Ngày review:** 2026-12-04 · **Guideline đối chiếu:** `guideline_v1.md` · **Log nguồn:** `Log lỗi.xlsx`, `Sheet1!A1:D15`.
+
+Đã xem overview đủ 20 frame cho từng clip c02, c03, c04, c05, c07, c09, c10; mở full-resolution các frame đại diện tại vùng nghi vấn và kiểm tra class/shape/attribute trong CVAT XML. Đây là review một bản gán theo guideline, chưa phải phép đo đồng thuận với `team-gold`; chưa tính F1, kappa, độ lệch polyline hoặc tỷ lệ QC2 cấp nhóm. Workbook nguồn được giữ nguyên.
+
+| Clip | Annotator theo log | Trạng thái đề xuất | Loại | Kết quả và bằng chứng | Việc tiếp theo |
+|---|---|---|---|---|---|
+| c02 | Nguyễn Minh Nam Hải · 2A202603076 | **Rework** | A | Polygon `drivable` lấn lên xe máy của camera, gồm cụm đồng hồ/điện thoại/gương và phần tay lái ở các frame đã kiểm tra. Track drivable chạy suốt 20 frame nên cần rà cả clip. | Vẽ lại vùng mặt đường có bằng chứng, loại phần thiết bị/xe của camera khỏi polygon ở frame 1–20. |
+| c03 | Nguyễn Minh Nam Hải · 2A202603076 | **Hold** (chờ QC2 nhóm) | — | Chưa thấy lỗi guideline rõ trong overview và các frame mẫu. Các lane đứt được tách thành đoạn; class và thuộc tính bắt buộc có trong XML. | Không có rework riêng theo review này; chưa kết luận Release trước khi hoàn tất mẫu QC2 và kiểm nguồn cấp nhóm. |
+| c04 | Trần Xuân Bắc · 2A202603132 | **Rework** | A | Các polygon `drivable` chồng lên thiết bị xe máy của camera: gương, điện thoại, cụm đồng hồ/tay lái. Thấy rõ ở frame 1 và 8; các track liên quan kéo dài gần như toàn clip. | Rà và cắt phần xe/thiết bị khỏi polygon `drivable` trên toàn bộ 20 frame; giữ ranh mặt đường nhìn thấy. |
+| c05 | Trần Xuân Bắc · 2A202603132 | **Hold** (chờ QC2 nhóm) | — | Chưa thấy lỗi guideline rõ trong overview và frame mẫu. Các sọc crosswalk được tách riêng; box đèn bám theo mặt đèn nhìn thấy; thuộc tính bắt buộc có. | Không có rework riêng theo review này; chờ QC2 và kiểm nguồn cấp nhóm trước Release. |
+| c07 | Trần Xuân Bắc · 2A202603132 | **Hold** (chờ QC2 nhóm) | — | Chưa thấy lỗi guideline rõ trong overview và frame mẫu. Polygon drivable bám phần đường và né các xe; thuộc tính hiện diện, trường hợp không rõ dùng `unknown`. | Không có rework riêng theo review này; chờ QC2 và kiểm nguồn cấp nhóm trước Release. |
+| c09 | Hà Tiến Trịnh · 2A202603154 | **Rework**; giữ Hold cho câu hỏi còn mở | A + B | Polygon `crosswalk` tô liền cả vùng qua đường, gồm asphalt giữa các sọc sơn. Thấy rõ ở frame 9 và 18; kiểu polygon lặp ở những frame có crosswalk (frame 1–13 và 18–20), vi phạm mục 5.2. Reviewer trước đó cũng ghi nhận dashcam chạy giữa vạch phân cách hai làn cùng chiều, chưa rõ vùng nào là `direct`/`alternative`; đây là điểm B cần chốt. | Sửa crosswalk theo từng sọc sơn; ghi frame cụ thể cho câu hỏi lane role và giữ phần quyết định `direct`/`alternative` đến khi reviewer/coach thống nhất. |
+| c10 | Hà Tiến Trịnh · 2A202603154 | **Hold** (cần chốt độ nhìn thấy) | C · `LOW_VISIBILITY` | Sáu track `traffic_sign` chỉ bắt đầu từ frame 14. Ở frame 1–13 có các bảng/đốm sáng xa phía trước nhưng chưa đủ chắc để kết luận tất cả đã là biển giao thông nhận diện được. Đây là điểm `LOW_VISIBILITY`, không kết luận là bỏ sót chắc chắn. | Reviewer xác định frame sớm nhất có bằng chứng nhận diện biển; nếu đã nhận diện được biển nhưng chưa rõ nhóm thì dùng `unknown`/ghi issue theo guideline. Ghi rõ quyết định trước khi Release. |
+
+### Tổng hợp theo annotator trong phạm vi review này
+
+- **Nguyễn Minh Nam Hải — Rework:** sửa c02; c03 chưa thấy lỗi cụ thể nhưng vẫn chờ QC2 nhóm.
+- **Trần Xuân Bắc — Rework:** sửa c04; c05 và c07 chưa thấy lỗi cụ thể nhưng vẫn chờ QC2 nhóm.
+- **Hà Tiến Trịnh — Rework:** sửa crosswalk c09; giữ Hold riêng cho cách gán `direct`/`alternative` ở c09 và thời điểm biển c10 đủ nhận diện.
+
+Workbook và bảng reviewer hiện ghi c10 cho mã `2A202603154`, trong khi `role_assignment_report.md` vẫn liệt kê Trịnh ở c07/c09. Review c10 ở đây theo người/mã trong workbook; cần đồng bộ danh sách phân công trước khi chốt roster. Workbook cũng chưa có dòng cho câu hỏi `direct`/`alternative` ở c09; cần thêm frame cụ thể từ reviewer vào log.
+
+### Hỗ trợ cập nhật guideline
+
+Lỗi chồng polygon ở c02/c04 và hình học crosswalk c09 thuộc loại A: sửa annotation theo quy tắc hiện hành. c09 còn một bất đồng loại B về cách xác định `direct` khi xe camera chạy giữa vạch hai làn cùng chiều; cần frame cụ thể và quyết định coach trước khi áp dụng. Dự thảo để coach xem xét: “Khi xe camera nằm trên vạch phân làn, gán `direct` cho làn theo hướng đi tiếp thể hiện rõ qua quỹ đạo phía trước; làn cùng chiều kế bên cần chuyển làn mới vào là `alternative`. Nếu không xác định chắc làn theo quỹ đạo, ghi `UNCERTAIN_BOUNDARY` và giữ Hold để reviewer/coach chốt.” c10 là ca C về ngưỡng nhận diện biển ở xa. Dự thảo để coach xem xét: “Bắt đầu track ở frame đầu tiên đủ bằng chứng xác định là biển giao thông. Trước ngưỡng đó không gán; khi đã nhận diện được biển nhưng chưa rõ nhóm, dùng `group=unknown` và ghi `LOW_VISIBILITY`.” Chờ coach duyệt trước khi guideline owner cập nhật bản chính.
+
