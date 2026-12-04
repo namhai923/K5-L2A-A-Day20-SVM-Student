@@ -94,12 +94,12 @@ Ghi mỗi issue gồm: clip, frame, class, mô tả điểm chưa rõ, thuộc t
 | Consistency | Cùng tình huống được gán thống nhất qua frame và annotator |
 | Escalation | Ca chưa có quy tắc đã được ghi issue để chốt |
 
-## 10. Import prelabel và xuất nhãn
+## 10. Import annotations và export nhãn
 
-### 10.1. Import prelabel có track
+### 10.1. Import annotations
 
-Với prelabel dạng track, mở task video tương ứng → Actions → Upload annotations → chọn **CVAT for video 1.1** → tải file XML. Task phải khớp thứ tự và số frame, đồng thời có class/attribute tương ứng. CVAT thay thế nhãn hiện có khi upload; chỉ tiếp tục khi task chưa có nhãn cần giữ hoặc đã sao lưu.
+Trong task tương ứng, vào Actions → Upload annotations → chọn **CVAT 1.1** → tải file XML. Kiểm tra file đúng task, thứ tự và số frame, đồng thời có class/attribute tương ứng. CVAT thay thế nhãn hiện có khi upload; chỉ tiếp tục khi task chưa có nhãn cần giữ hoặc đã sao lưu.
 
-### 10.2. Export nhãn đã review
+### 10.2. Export annotations đã review
 
-Sau review, vào task → Actions → Export task dataset → chọn **COCO 1.1** và tải ZIP. Xuất riêng từng clip; c01/c02 giữ file riêng theo annotator. Tài liệu CVAT hiện liệt kê COCO 1.0; nếu menu không có 1.1, ghi đúng phiên bản CVAT cung cấp.
+Sau review, vào task → Actions → Export task dataset → chọn **CVAT for video 1.1** và tải ZIP. Xuất riêng từng clip; c01/c02 giữ file riêng theo annotator.
